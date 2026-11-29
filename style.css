@@ -19,30 +19,31 @@
     box-sizing: border-box;
 }
 
-body    {
+body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1,6;
+    line-height: 1, 6;
     color: var(--secondary-color);
     background-color: var(--bg-light);
 }
 
 /* 3.LAYOUT CONTAINER */
-.container  {
+.container {
     width: 90%;
     max-width: 1100px;
     margin: 0 auto;
-    padding:0 15px;
+    padding: 0 15px;
 }
 
 /* HEADER DAN NAVIGASI */
-header{
+header {
     background-color: pink;
     color: var(--black);
     padding: 25px 0;
     text-align: center;
     box-shadow: 0 2px 8px rgb(109, 25, 25);
 }
-header h1{
+
+header h1 {
     font-size: 2rem;
     margin-bottom: 5px;
 }
@@ -53,12 +54,12 @@ header p {
     margin-bottom: 15px;
 }
 
-nav{
+nav {
     margin-top: 10px;
     font-size: 0.95rem;
 }
 
-nav a{
+nav a {
     color: var(--white);
     text-decoration: none;
     padding: 6px 14px;
@@ -68,16 +69,16 @@ nav a{
 }
 
 nav a:hover,
-nav a.active  {
-background-color: rgba(255, 255, 2555, 0.25);
-font-weight: bold;
+nav a.active {
+    background-color: rgba(255, 255, 2555, 0.25);
+    font-weight: bold;
 }
 
 main {
     padding: 40px 0;
 }
 
-.section{
+.section {
     margin-bottom: 50px;
 }
 
@@ -121,7 +122,7 @@ main {
 .card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-hover);
-   
+
 }
 
 .card img {
@@ -137,7 +138,7 @@ main {
 
 .card-body {
     padding: 22px;
-   display: flex;
+    display: flex;
     flex-direction: column;
     flex-grow: 1;
 }
@@ -152,7 +153,7 @@ main {
     font-size: 0.95rem;
     color: var(--text-muted);
     margin-bottom: 15px;
-    
+
 }
 
 /* 8. Vidio */
@@ -162,8 +163,9 @@ main {
     height: 0;
     overflow: hidden;
     background-color: #4ba09c;
-    
+
 }
+
 .video-container iframe {
     position: absolute;
     top: 0;
@@ -182,12 +184,12 @@ main {
 
 .pricing-card.featured {
     border: 2px solid var(--primary-color);
-    transform   : scale(1.03);
+    transform: scale(1.03);
 }
 
-.pricing-card.featured:hover{
+.pricing-card.featured:hover {
     transform: scale(1.03) translateY(-8px);
-    
+
 }
 
 .badge {
@@ -211,7 +213,7 @@ main {
     font-size: 1.6rem;
     font-weight: bold;
     color: var(--primary-color);
-    margin: 8px 0  15px 0;
+    margin: 8px 0 15px 0;
 }
 
 .card-features {
@@ -219,13 +221,14 @@ main {
     margin-bottom: 20px;
     text-align: left;
     padding: 0 5px;
-    
+
 }
+
 .card-features li {
     font-size: 0.9rem;
     padding: 7px 0;
     border-bottom: 1px dashed var(--border-color);
-    color:#444;
+    color: #444;
 }
 
 .card-features li::before {
@@ -316,10 +319,10 @@ footer {
 }
 
 /* Penataan Input Teks, Select, Date, dan Textarea */
-.form-group input[type="text"] ,
-.form-group input[type="email"] ,
-.form-group input[type="tel"] ,
-.form-group input[type="date"] ,
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
 .form-group select,
 .form-group textarea {
     width: 100%;
@@ -441,4 +444,53 @@ footer {
     margin-top: 10px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     line-height: 0;
+}
+
+/* Penataan input Dinamis pada Halaman Kontak */
+.dynamic-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.input-dynamic {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+/* Tombol Tambah Link */
+.btn-tambah {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px dashed #2e7d32;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: var(--transition-fast);
+}
+
+.btn-tambah:hover {
+    background-color: #c8e6c9;
+}
+
+/* Tombol Hapus Baris */
+.btn-hapus {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-hapus:hover {
+    background-color: #ffcdd2;
 }
