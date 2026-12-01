@@ -88,6 +88,27 @@
                                 </select>
                             </div>
 
+                            <!-- FITUR BARU: DYNAMIC INPUT DENGAN TOMBOL TAMBAH -->
+                            <div class="form-group">
+                                <label>Link Website Acuan / Referensi Desain:</label>
+                                <p style="font-size: 0.85rem; color:#666; margin-bottom: 8px;">
+                                    Punya contoh website yang anda sukai?klik tombol tambah jika
+                                    memiliki lebih dari 1
+                                    tautan acuan
+                                </p>
+                                <!-- Wadah penampung elemen inputan yang ditambahkan JS -->
+                                <div id="wadah-referensi">
+                                    <div class="dynamic-input-row" id="referensi-row-1">
+                                        <input type="url" name="referensi_link{}"
+                                            placeholder="[Link bermasalah akan di hapus]" class="input-dynamic">
+                                    </div>
+                                </div>
+                                <!-- Tombol pemicu javascript tambahaninputlink() -->
+                                <button type="button" class="btn-tambah" onclick="tambahInputLink()
+                                ">+ Tambah Link Acuan
+                                    Lain</button>
+                            </div>
+
                             <div class="form-group">
                                 <label>Layanan Tambahan (Add-Ons):</label>
                                 <div class="checkbox-group">
@@ -136,8 +157,8 @@
                     <div class="info-item">
                         <strong>🏚️Alamat Studio</strong>
                         <p>Poliban DigiCraft Studio Banjarmasin</p>
-                        Gedung Laboratorium Bisnis Digital, Kampus Politeknik Negeri Banjarmasin<br>
-                        Jl. Brigjen H. Hasan Basry, Kayu Tangi, Banjarmasin, Kalimantan Selatan<br>
+                        Gedung Laboratorium Bisnis Digital, Kampus Politeknik Negeri Banjarmasin
+                        Jl. Brigjen H. Hasan Basry, Kayu Tangi, Banjarmasin, Kalimantan Selatan
                     </div>
 
                     <div class="info-item">
@@ -156,7 +177,7 @@
                             src="https://maps.google.com/maps?q=Politeknik%20Negeri%20Banjarmasin&t=&z=15&ie=UTF8&iwloc=&output=embed"
                             width="100%" height="250" frameborder="0" style="border:0;" allowfullscreen=""></iframe>
                     </div>
-                    </aside class>
+                </aside class>
             </div>
         </section>
     </main>
@@ -167,6 +188,6 @@
     </footer>
     <script src="script.js"></script>
 </body>
-        
+
 
 </html>

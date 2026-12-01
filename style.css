@@ -404,6 +404,7 @@ footer {
     padding: 30px;
     border-radius: 10px;
     box-shadow: var(--shadow-soft);
+    font-weight: normal;
 }
 
 .contact-info-card h3 {
@@ -411,6 +412,7 @@ footer {
     margin-bottom: 12px;
     border-bottom: 2px solid rgba(255, 255, 255, 0.3);
     padding-bottom: 8px;
+    
 }
 
 .info-intro {
