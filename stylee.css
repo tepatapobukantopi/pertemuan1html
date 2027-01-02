@@ -1,152 +1,221 @@
+/* ===== CV Reva - tema fotografi ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --gelap: #2b2d42;
+    --aksen: #e07a5f;
+    --aksen-muda: #fbe3da;
+    --krem: #fffaf5;
+    --teks: #4a4a5a;
 }
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Latar belakang dengan pola titik */
+html {
+    overflow: auto;   /* agar lingkaran terpotong rapi di dalam kertas */
+    background-color: #f3e9e2;
+    background-image: radial-gradient(#dcc5b8 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+}
+
+/* Kertas CV */
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #fce8ef;
-    color: #654653;
-    padding: 30px 15px;
-}
-
-.cv-container {
-    max-width: 850px;
-    margin: auto;
-    background: #fffafd;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(180, 90, 125, 0.18);
-}
-
-/* HEADER */
-.header {
-    background: linear-gradient(135deg, #e88eae, #f5b5ca);
-    text-align: center;
-    padding: 30px 20px;
-    color: white;
     position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 70px 55px 60px;
+    background: var(--krem);
+    color: var(--teks);
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(43, 45, 66, 0.18);
+    overflow: hidden;
 }
 
-.profile-img {
-    width: 105px;
-    height: 105px;
-    object-fit: cover;
+/* Elemen: pita rol film di atas dan bawah */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background:
+        repeating-linear-gradient(90deg,
+            transparent 0 10px,
+            var(--krem) 10px 24px,
+            transparent 24px 34px) center / 100% 12px no-repeat,
+        var(--gelap);
+}
+body::before { top: 0; }
+body::after  { bottom: 0; }
+
+/* Elemen: lingkaran dekorasi di pojok */
+section { position: relative; z-index: 0; }
+
+section::before,
+section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
     border-radius: 50%;
-    border: 4px solid white;
-    box-shadow: 0 4px 12px #b85c7c55;
-    margin-bottom: 12px;
+}
+section::before {
+    top: -110px;
+    right: -130px;
+    width: 260px;
+    height: 260px;
+    background: var(--aksen-muda);
+}
+section::after {           /* bentuk seperti lensa kamera */
+    top: -75px;
+    left: -110px;
+    width: 160px;
+    height: 160px;
+    border: 22px double var(--aksen);
+    opacity: 0.35;
 }
 
-.header h1 {
-    font-size: 25px;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
+/* ===== Foto dengan bingkai viewfinder ===== */
+center:first-of-type {
+    display: block;
+    width: 196px;
+    margin: 0 auto 18px;
+    padding: 13px;
+    background:
+        linear-gradient(var(--aksen), var(--aksen)) left top / 32px 4px,
+        linear-gradient(var(--aksen), var(--aksen)) left top / 4px 32px,
+        linear-gradient(var(--aksen), var(--aksen)) right top / 32px 4px,
+        linear-gradient(var(--aksen), var(--aksen)) right top / 4px 32px,
+        linear-gradient(var(--aksen), var(--aksen)) left bottom / 32px 4px,
+        linear-gradient(var(--aksen), var(--aksen)) left bottom / 4px 32px,
+        linear-gradient(var(--aksen), var(--aksen)) right bottom / 32px 4px,
+        linear-gradient(var(--aksen), var(--aksen)) right bottom / 4px 32px;
+    background-repeat: no-repeat;
 }
 
-.subtitle {
-    font-size: 13px;
-    letter-spacing: 2px;
+img {
+    display: block;
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 8px 20px rgba(43, 45, 66, 0.25);
+    transition: transform 0.3s;
+}
+img:hover { transform: scale(1.05); }
+
+/* ===== Nama ===== */
+h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    line-height: 1.3;
+    color: var(--gelap);
+    margin-bottom: 10px;
+}
+h1::after {
+    content: "● FOTOGRAFER ●";
+    display: block;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    color: var(--aksen);
+    margin-top: 4px;
 }
 
-/* TWO COLUMN LAYOUT */
-.content {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 20px;
-    padding: 25px;
-    align-items: start;
-}
-
-.left-column,
-.right-column {
+/* ===== Judul bagian ===== */
+h2 {
     display: flex;
-    flex-direction: column;
-    gap: 18px;
-    min-width: 0;
-}
-
-/* CARD */
-section {
-    background: #fff3f7;
-    padding: 17px;
-    border-radius: 13px;
-    border: 1px solid #f8dce6;
-    border-top: 4px solid #e88eae;
-    box-shadow: 0 3px 10px #d98ba51a;
-    transition: 0.3s;
-}
-
-section:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px #d98ba533;
-}
-
-/* SECTION TITLE */
-section h2 {
-    color: #c45c83;
+    align-items: center;
+    gap: 12px;
+    margin: 34px 0 14px;
     font-size: 16px;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px dashed #e8b4c7;
+    letter-spacing: 2px;
+    color: var(--gelap);
+}
+h2::before {
+    content: "✦";
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--aksen);
+    color: #fff;
+    transform: rotate(-6deg);
+}
+h2::after {
+    content: "";
+    flex: 1;
+    border-top: 2px dashed #e8c4b6;
 }
 
-/* TEXT */
-ul {
-    padding-left: 18px;
-}
+/* Jarak diatur lewat margin, jadi <br> antar bagian disembunyikan */
+br { display: none; }
+p br, li br { display: inline; }
+
+/* ===== Daftar ===== */
+ul { list-style: none; }
 
 li {
-    font-size: 13px;
-    line-height: 1.7;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    padding: 10px 16px;
+    background: #fff;
+    border-left: 4px solid var(--aksen);
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 3px 10px rgba(43, 45, 66, 0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+li:hover {
+    transform: translateX(6px);
+    box-shadow: 0 6px 16px rgba(43, 45, 66, 0.13);
 }
 
-section p {
+/* ===== Kontak ===== */
+span {
+    display: inline-block;
+    margin: 0 8px 10px 0;
+    padding: 7px 16px;
+    background: var(--gelap);
+    color: #fff;
+    border-radius: 30px;
     font-size: 13px;
-    line-height: 1.8;
-    text-align: justify;
+    transition: background 0.25s;
 }
+span:hover { background: var(--aksen); }
+span:nth-of-type(1)::before { content: "📞  "; }
+span:nth-of-type(2)::before { content: "📷  "; }
+span:nth-of-type(3)::before { content: "✉️  "; }
 
-/* FOOTER */
-footer {
-    background: #f8d5e1;
+/* ===== Profil ===== */
+p {
+    position: relative;
+    padding: 22px 26px;
+    background: var(--aksen-muda);
+    border-radius: 14px;
     text-align: center;
-    padding: 15px;
-    color: #b34e75;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
 }
 
-/* MOBILE */
+/* ===== Tampilan HP ===== */
 @media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
+    body { margin: 0; padding: 60px 20px 55px; border-radius: 0; }
+    h1 { font-size: 26px; letter-spacing: 1px; }
+    p br { display: none; }
+}
 
-    .content {
-        grid-template-columns: 1fr;
-        padding: 17px;
-        gap: 15px;
-    }
-
-    .header {
-        padding: 25px 15px;
-    }
-
-    .header h1 {
-        font-size: 20px;
-    }
-
-    .profile-img {
-        width: 90px;
-        height: 90px;
-    }
-
-    section {
-        padding: 15px;
-    }
+/* ===== Saat dicetak / simpan PDF ===== */
+@media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html { background: none; }
+    body { margin: 0; box-shadow: none; }
+    h2 { break-after: avoid; }
+    li, p { break-inside: avoid; }
 }
